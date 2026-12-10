@@ -1,0 +1,6 @@
+{
+  "name": "PeríciaCrim — Sistema de Elaboração de Laudos Periciais",
+  "description": "Aplicação desktop web para gestão de demandas criminais, elaboração de laudos periciais, avaliação de objetos, vistoria de veículos, quesitos e exportação em DOCX.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

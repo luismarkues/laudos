@@ -1,0 +1,441 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Connection check document (single get only, no list or write)
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+      allow list, write: if false;
+    }
+
+    // Hardened Primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidString(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function isValidMapList(val, maxLen) {
+      return val is list && val.size() <= maxLen && (val.size() == 0 || val[0] is map);
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+          'uid',
+          'email',
+          'displayName',
+          'activeYear',
+          'selectedPeritoCod',
+          'seeded',
+          'nextIds',
+          'yearCounts',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'email',
+          'displayName',
+          'activeYear',
+          'selectedPeritoCod',
+          'seeded',
+          'nextIds',
+          'yearCounts',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && isValidString(data.email, 200)
+        && isValidString(data.displayName, 200)
+        && isValidString(data.activeYear, 16)
+        && isValidString(data.selectedPeritoCod, 64)
+        && data.seeded is bool
+        && data.nextIds is map
+        && data.nextIds.keys().hasAll([
+          'demandaItem',
+          'demandaPergunta',
+          'objeto',
+          'veiculo',
+          'dano',
+          'galeriaPasta',
+          'galeriaFoto'
+        ])
+        && data.nextIds.keys().hasOnly([
+          'demandaItem',
+          'demandaPergunta',
+          'objeto',
+          'veiculo',
+          'dano',
+          'galeriaPasta',
+          'galeriaFoto'
+        ])
+        && data.nextIds.demandaItem is number
+        && data.nextIds.demandaPergunta is number
+        && data.nextIds.objeto is number
+        && data.nextIds.veiculo is number
+        && data.nextIds.dano is number
+        && data.nextIds.galeriaPasta is number
+        && data.nextIds.galeriaFoto is number
+        && data.yearCounts is map
+        && data.yearCounts.size() <= 100
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCatalogPartition(data, catalogId) {
+      return data.keys().hasAll(['ownerUid', 'key', 'data', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerUid', 'key', 'data', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerUid)
+        && data.ownerUid == request.auth.uid
+        && data.key is string
+        && data.key.size() <= 32
+        && data.key in ['core', 'delegados', 'tipos', 'modelos', 'usuarios']
+        && data.key == catalogId
+        && data.data is map
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDemandaRecord(data) {
+      return data.keys().hasAll([
+          'ownerUid',
+          'demanda',
+          'year',
+          'tipo',
+          'delegado',
+          'delegRequisitante',
+          'delegLaudo',
+          'endereco',
+          'bairro',
+          'numero',
+          'tipodoc',
+          'documento',
+          'tipoproc',
+          'procedimento',
+          'dtdocumento',
+          'dtrecebimento',
+          'dtatendimento',
+          'dtEntrega',
+          'matricula',
+          'observacao',
+          'ematendimento',
+          'cobranca',
+          'concluido',
+          'modalidade',
+          'lacre',
+          'itens',
+          'perguntas',
+          'objetos',
+          'veiculos',
+          'danos',
+          'galeriaPastas',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerUid',
+          'demanda',
+          'year',
+          'tipo',
+          'delegado',
+          'delegRequisitante',
+          'delegLaudo',
+          'endereco',
+          'bairro',
+          'numero',
+          'tipodoc',
+          'documento',
+          'tipoproc',
+          'procedimento',
+          'dtdocumento',
+          'dtrecebimento',
+          'dtatendimento',
+          'dtEntrega',
+          'matricula',
+          'observacao',
+          'ematendimento',
+          'cobranca',
+          'concluido',
+          'modalidade',
+          'lacre',
+          'itens',
+          'perguntas',
+          'objetos',
+          'veiculos',
+          'danos',
+          'galeriaPastas',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.ownerUid)
+        && data.ownerUid == request.auth.uid
+        && isValidString(data.demanda, 32)
+        && data.demanda.size() >= 1
+        && isValidString(data.year, 16)
+        && data.year.size() >= 1
+        && data.tipo is number
+        && data.delegado is number
+        && data.delegRequisitante is number
+        && data.delegLaudo is number
+        && isValidString(data.endereco, 500)
+        && isValidString(data.bairro, 200)
+        && isValidString(data.numero, 64)
+        && data.tipodoc is number
+        && isValidString(data.documento, 120)
+        && data.tipoproc is number
+        && isValidString(data.procedimento, 120)
+        && isValidString(data.dtdocumento, 32)
+        && isValidString(data.dtrecebimento, 32)
+        && isValidString(data.dtatendimento, 32)
+        && isValidString(data.dtEntrega, 32)
+        && isValidString(data.matricula, 64)
+        && isValidString(data.observacao, 4000)
+        && data.ematendimento is bool
+        && data.cobranca is bool
+        && data.concluido is bool
+        && isValidString(data.modalidade, 16)
+        && data.modalidade in ['laudo', 'it', 'errata']
+        && data.lacre is number
+        && isValidMapList(data.itens, 100)
+        && isValidMapList(data.perguntas, 100)
+        && isValidMapList(data.objetos, 200)
+        && isValidMapList(data.veiculos, 50)
+        && isValidMapList(data.danos, 250)
+        && isValidMapList(data.galeriaPastas, 50)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDemandaFoto(data) {
+      return data.keys().hasAll([
+          'ownerUid',
+          'id',
+          'demanda',
+          'pasta',
+          'nomeArquivo',
+          'url',
+          'legenda',
+          'ordem',
+          'criadoEm',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerUid',
+          'id',
+          'demanda',
+          'pasta',
+          'nomeArquivo',
+          'url',
+          'legenda',
+          'ordem',
+          'criadoEm',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.ownerUid)
+        && data.ownerUid == request.auth.uid
+        && data.id is number
+        && isValidString(data.demanda, 32)
+        && isValidString(data.pasta, 120)
+        && isValidString(data.nomeArquivo, 200)
+        && isValidString(data.url, 850000)
+        && isValidString(data.legenda, 500)
+        && data.ordem is number
+        && isValidString(data.criadoEm, 64)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == userId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'email',
+          'displayName',
+          'activeYear',
+          'selectedPeritoCod',
+          'seeded',
+          'nextIds',
+          'yearCounts',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+
+      match /catalogs/{catalogId} {
+        allow get: if isValidId(userId)
+          && isValidId(catalogId)
+          && isOwner(userId)
+          && existing().ownerUid == request.auth.uid
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+        allow list: if isOwner(userId)
+          && resource.data.ownerUid == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(catalogId)
+          && isOwner(userId)
+          && isValidCatalogPartition(incoming(), catalogId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+        allow update: if isValidId(userId)
+          && isValidId(catalogId)
+          && isOwner(userId)
+          && isValidCatalogPartition(incoming(), catalogId)
+          && incoming().ownerUid == existing().ownerUid
+          && incoming().key == existing().key
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid
+          && incoming().diff(existing()).affectedKeys().hasOnly(['data', 'updatedAt']);
+        allow delete: if isValidId(userId)
+          && isValidId(catalogId)
+          && isOwner(userId)
+          && existing().ownerUid == request.auth.uid
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+      }
+
+      match /demandas/{demandaId} {
+        allow get: if isValidId(userId)
+          && isValidId(demandaId)
+          && isOwner(userId)
+          && existing().ownerUid == request.auth.uid
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+        allow list: if isOwner(userId)
+          && resource.data.ownerUid == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(demandaId)
+          && isOwner(userId)
+          && isValidDemandaRecord(incoming())
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+        allow update: if isValidId(userId)
+          && isValidId(demandaId)
+          && isOwner(userId)
+          && isValidDemandaRecord(incoming())
+          && incoming().ownerUid == existing().ownerUid
+          && incoming().demanda == existing().demanda
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'year',
+            'tipo',
+            'delegado',
+            'delegRequisitante',
+            'delegLaudo',
+            'endereco',
+            'bairro',
+            'numero',
+            'tipodoc',
+            'documento',
+            'tipoproc',
+            'procedimento',
+            'dtdocumento',
+            'dtrecebimento',
+            'dtatendimento',
+            'dtEntrega',
+            'matricula',
+            'observacao',
+            'ematendimento',
+            'cobranca',
+            'concluido',
+            'modalidade',
+            'lacre',
+            'itens',
+            'perguntas',
+            'objetos',
+            'veiculos',
+            'danos',
+            'galeriaPastas',
+            'updatedAt'
+          ]);
+        allow delete: if isValidId(userId)
+          && isValidId(demandaId)
+          && isOwner(userId)
+          && existing().ownerUid == request.auth.uid
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+
+        match /fotos/{fotoId} {
+          allow get: if isValidId(userId)
+            && isValidId(demandaId)
+            && isValidId(fotoId)
+            && isOwner(userId)
+            && existing().ownerUid == request.auth.uid
+            && get(/databases/$(database)/documents/users/$(userId)/demandas/$(demandaId)).data.ownerUid == request.auth.uid;
+          allow list: if isOwner(userId)
+            && resource.data.ownerUid == request.auth.uid;
+          allow create: if isValidId(userId)
+            && isValidId(demandaId)
+            && isValidId(fotoId)
+            && isOwner(userId)
+            && isValidDemandaFoto(incoming())
+            && incoming().createdAt == request.time
+            && incoming().updatedAt == request.time
+            && exists(/databases/$(database)/documents/users/$(userId)/demandas/$(demandaId))
+            && get(/databases/$(database)/documents/users/$(userId)/demandas/$(demandaId)).data.ownerUid == request.auth.uid;
+          allow update: if isValidId(userId)
+            && isValidId(demandaId)
+            && isValidId(fotoId)
+            && isOwner(userId)
+            && isValidDemandaFoto(incoming())
+            && incoming().ownerUid == existing().ownerUid
+            && incoming().id == existing().id
+            && incoming().demanda == existing().demanda
+            && incoming().createdAt == existing().createdAt
+            && incoming().updatedAt == request.time
+            && get(/databases/$(database)/documents/users/$(userId)/demandas/$(demandaId)).data.ownerUid == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'pasta',
+              'legenda',
+              'ordem',
+              'updatedAt'
+            ]);
+          allow delete: if isValidId(userId)
+            && isValidId(demandaId)
+            && isValidId(fotoId)
+            && isOwner(userId)
+            && existing().ownerUid == request.auth.uid
+            && get(/databases/$(database)/documents/users/$(userId)/demandas/$(demandaId)).data.ownerUid == request.auth.uid;
+        }
+      }
+    }
+  }
+}

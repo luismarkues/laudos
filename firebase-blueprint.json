@@ -1,0 +1,233 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user workspace metadata, active year preference, and ID sequence counters.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "activeYear": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "selectedPeritoCod": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "seeded": {
+          "type": "boolean"
+        },
+        "nextIds": {
+          "type": "object"
+        },
+        "yearCounts": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "activeYear",
+        "selectedPeritoCod",
+        "seeded",
+        "nextIds",
+        "yearCounts",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CatalogPartition": {
+      "title": "CatalogPartition",
+      "description": "Shared forensic catalog partition (core, delegados, tipos, modelos, usuarios).",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "key": {
+          "type": "string",
+          "enum": ["core", "delegados", "tipos", "modelos", "usuarios"],
+          "maxLength": 32
+        },
+        "data": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerUid", "key", "data", "createdAt", "updatedAt"]
+    },
+    "DemandaRecord": {
+      "title": "DemandaRecord",
+      "description": "Individual forensic demand record with embedded items, quesitos, objects, vehicles, damages, and gallery folders.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "demanda": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "year": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "tipo": { "type": "number" },
+        "delegado": { "type": "number" },
+        "delegRequisitante": { "type": "number" },
+        "delegLaudo": { "type": "number" },
+        "endereco": { "type": "string", "maxLength": 500 },
+        "bairro": { "type": "string", "maxLength": 200 },
+        "numero": { "type": "string", "maxLength": 64 },
+        "tipodoc": { "type": "number" },
+        "documento": { "type": "string", "maxLength": 120 },
+        "tipoproc": { "type": "number" },
+        "procedimento": { "type": "string", "maxLength": 120 },
+        "dtdocumento": { "type": "string", "maxLength": 32 },
+        "dtrecebimento": { "type": "string", "maxLength": 32 },
+        "dtatendimento": { "type": "string", "maxLength": 32 },
+        "dtEntrega": { "type": "string", "maxLength": 32 },
+        "matricula": { "type": "string", "maxLength": 64 },
+        "observacao": { "type": "string", "maxLength": 4000 },
+        "ematendimento": { "type": "boolean" },
+        "cobranca": { "type": "boolean" },
+        "concluido": { "type": "boolean" },
+        "modalidade": {
+          "type": "string",
+          "enum": ["laudo", "it", "errata"],
+          "maxLength": 16
+        },
+        "lacre": { "type": "number" },
+        "itens": { "type": "array" },
+        "perguntas": { "type": "array" },
+        "objetos": { "type": "array" },
+        "veiculos": { "type": "array" },
+        "danos": { "type": "array" },
+        "galeriaPastas": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerUid",
+        "demanda",
+        "year",
+        "tipo",
+        "delegado",
+        "delegRequisitante",
+        "delegLaudo",
+        "endereco",
+        "bairro",
+        "numero",
+        "tipodoc",
+        "documento",
+        "tipoproc",
+        "procedimento",
+        "dtdocumento",
+        "dtrecebimento",
+        "dtatendimento",
+        "dtEntrega",
+        "matricula",
+        "observacao",
+        "ematendimento",
+        "cobranca",
+        "concluido",
+        "modalidade",
+        "lacre",
+        "itens",
+        "perguntas",
+        "objetos",
+        "veiculos",
+        "danos",
+        "galeriaPastas",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DemandaFoto": {
+      "title": "DemandaFoto",
+      "description": "Individual compressed image attachment belonging to a forensic demand.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": { "type": "number" },
+        "demanda": { "type": "string", "maxLength": 32 },
+        "pasta": { "type": "string", "maxLength": 120 },
+        "nomeArquivo": { "type": "string", "maxLength": 200 },
+        "url": { "type": "string", "maxLength": 850000 },
+        "legenda": { "type": "string", "maxLength": 500 },
+        "ordem": { "type": "number" },
+        "criadoEm": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerUid",
+        "id",
+        "demanda",
+        "pasta",
+        "nomeArquivo",
+        "url",
+        "legenda",
+        "ordem",
+        "criadoEm",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated workspace profile, active year preference, and counters."
+    },
+    "/users/{userId}/catalogs/{catalogId}": {
+      "schema": { "$ref": "#/entities/CatalogPartition" },
+      "description": "Shared forensic lookup catalogs partitioned into compact documents."
+    },
+    "/users/{userId}/demandas/{demandaId}": {
+      "schema": { "$ref": "#/entities/DemandaRecord" },
+      "description": "Individual permanently persisted forensic demand documents."
+    },
+    "/users/{userId}/demandas/{demandaId}/fotos/{fotoId}": {
+      "schema": { "$ref": "#/entities/DemandaFoto" },
+      "description": "Subcollection of compressed photo attachments for a demand."
+    }
+  }
+}

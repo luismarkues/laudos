@@ -1,0 +1,288 @@
+{
+  "year": "2026",
+  "demandas": [
+    {
+      "demanda": "00010248-51",
+      "tipo": 1,
+      "delegado": 1,
+      "delegRequisitante": 3,
+      "delegLaudo": 3,
+      "endereco": "Av. Frei Serafim, cruzamento com Rua Coelho Rodrigues, nº 1420",
+      "bairro": "Centro",
+      "numero": "1420",
+      "tipodoc": 2,
+      "documento": "142/2026",
+      "tipoproc": 2,
+      "procedimento": "008941/2026",
+      "dtdocumento": "01/12/2026",
+      "dtrecebimento": "02/12/2026",
+      "dtatendimento": "02/12/2026",
+      "dtEntrega": "",
+      "matricula": "104829",
+      "observacao": "Vítima: João Pedro Sampaio (condutor da motocicleta)",
+      "ematendimento": true,
+      "cobranca": false,
+      "concluido": false,
+      "modalidade": "laudo",
+      "lacre": 0
+    },
+    {
+      "demanda": "00010248-99",
+      "tipo": 2,
+      "delegado": 2,
+      "delegRequisitante": 1,
+      "delegLaudo": 1,
+      "endereco": "Rua Simplício Mendes, nº 455 — Setor de Custódia",
+      "bairro": "Centro",
+      "numero": "455",
+      "tipodoc": 1,
+      "documento": "318/2026",
+      "tipoproc": 1,
+      "procedimento": "001120/2026",
+      "dtdocumento": "03/12/2026",
+      "dtrecebimento": "04/12/2026",
+      "dtatendimento": "05/12/2026",
+      "dtEntrega": "",
+      "matricula": "104829",
+      "observacao": "Vítima: Comercial Norte Eletro Ltda.",
+      "ematendimento": true,
+      "cobranca": true,
+      "concluido": false,
+      "modalidade": "laudo",
+      "lacre": 4050
+    }
+  ],
+  "demandaItens": [
+    {
+      "id": 1,
+      "demanda": "00010248-51",
+      "codTipo": 1,
+      "numitem": 1,
+      "numerador": "1.",
+      "editavel": false,
+      "ordem": 1,
+      "descricao": ""
+    },
+    {
+      "id": 2,
+      "demanda": "00010248-51",
+      "codTipo": 1,
+      "numitem": 2,
+      "numerador": "2.",
+      "editavel": true,
+      "ordem": 2,
+      "descricao": "Em cumprimento à requisição contida na Requisição de Exame Pericial nº 142/2026, oriunda da Delegacia de Repressão aos Crimes de Trânsito, procedeu-se ao levantamento pericial no cruzamento da Av. Frei Serafim com Rua Coelho Rodrigues."
+    },
+    {
+      "id": 3,
+      "demanda": "00010248-51",
+      "codTipo": 1,
+      "numitem": 10,
+      "numerador": "3.",
+      "editavel": true,
+      "ordem": 3,
+      "descricao": ""
+    },
+    {
+      "id": 4,
+      "demanda": "00010248-51",
+      "codTipo": 1,
+      "numitem": 250,
+      "numerador": "4.",
+      "editavel": true,
+      "ordem": 4,
+      "descricao": ""
+    },
+    {
+      "id": 5,
+      "demanda": "00010248-51",
+      "codTipo": 1,
+      "numitem": 700,
+      "numerador": "5.",
+      "editavel": true,
+      "ordem": 5,
+      "descricao": ""
+    },
+    {
+      "id": 6,
+      "demanda": "00010248-51",
+      "codTipo": 1,
+      "numitem": 800,
+      "numerador": "6.",
+      "editavel": false,
+      "ordem": 6,
+      "descricao": ""
+    },
+    {
+      "id": 7,
+      "demanda": "00010248-51",
+      "codTipo": 1,
+      "numitem": 850,
+      "numerador": "7.",
+      "editavel": true,
+      "ordem": 7,
+      "descricao": ""
+    },
+    {
+      "id": 8,
+      "demanda": "00010248-99",
+      "codTipo": 2,
+      "numitem": 1,
+      "numerador": "1.",
+      "editavel": false,
+      "ordem": 1,
+      "descricao": ""
+    },
+    {
+      "id": 9,
+      "demanda": "00010248-99",
+      "codTipo": 2,
+      "numitem": 2,
+      "numerador": "2.",
+      "editavel": true,
+      "ordem": 2,
+      "descricao": ""
+    },
+    {
+      "id": 10,
+      "demanda": "00010248-99",
+      "codTipo": 2,
+      "numitem": 500,
+      "numerador": "3.",
+      "editavel": true,
+      "ordem": 3,
+      "descricao": ""
+    },
+    {
+      "id": 11,
+      "demanda": "00010248-99",
+      "codTipo": 2,
+      "numitem": 800,
+      "numerador": "4.",
+      "editavel": false,
+      "ordem": 4,
+      "descricao": ""
+    },
+    {
+      "id": 12,
+      "demanda": "00010248-99",
+      "codTipo": 2,
+      "numitem": 850,
+      "numerador": "5.",
+      "editavel": true,
+      "ordem": 5,
+      "descricao": ""
+    }
+  ],
+  "demandaPerguntas": [
+    {
+      "id": 1,
+      "demanda": "00010248-51",
+      "ordem": 1,
+      "codpergunta": 3,
+      "descpergunta": "Qual a causa determinante do acidente de trânsito examinado?",
+      "resposta": "Inobservância das normas de circulação e distância de segurança conforme dinâmica descrita."
+    }
+  ],
+  "objetos": [
+    {
+      "codobjeto": 1,
+      "demanda": "00010248-99",
+      "objeto": "Aparelho celular Samsung Galaxy A55 5G, 256GB, cor azul escuro, tela íntegra, lacre 4050",
+      "quantidade": 2,
+      "valor": 2150,
+      "depreciacao": 15,
+      "fonte": "Pesquisa de mercado varejista nacional (dez/2026)"
+    },
+    {
+      "codobjeto": 2,
+      "demanda": "00010248-99",
+      "objeto": "Notebook Dell Inspiron 15, Core i5, 16GB RAM, SSD 512GB, cor prata",
+      "quantidade": 1,
+      "valor": 3400,
+      "depreciacao": 20,
+      "fonte": "Tabela referência fabricante / varejo online"
+    }
+  ],
+  "veiculos": [
+    {
+      "ordemveiculo": 1,
+      "demandaveiculo": "00010248-51",
+      "placa": "PIQ4E21",
+      "cidadeplaca": "Teresina",
+      "estadoplaca": "PI",
+      "tipo": "Automóvel",
+      "descricao": "Fiat Argo Drive 1.0 Flex",
+      "observacoes": "Airbag frontal deflagrado",
+      "cor": "Prata",
+      "anofabricacao": 2023,
+      "anomodelo": 2024,
+      "niv": "9BD358A1NPY123456",
+      "proprietario": "Marcos Antônio Silva",
+      "condutor": "Marcos Antônio Silva",
+      "enderecocondutor": "Rua Clodoaldo Freitas, 890",
+      "registro": "04829103847",
+      "categoria": "B",
+      "datavalidade": "15/08/2029"
+    },
+    {
+      "ordemveiculo": 2,
+      "demandaveiculo": "00010248-51",
+      "placa": "QRZ8J90",
+      "cidadeplaca": "Teresina",
+      "estadoplaca": "PI",
+      "tipo": "Motocicleta",
+      "descricao": "Honda CG 160 Titan",
+      "observacoes": "Imobilizada sobre o acostamento direito",
+      "cor": "Vermelha",
+      "anofabricacao": 2022,
+      "anomodelo": 2022,
+      "niv": "9C2KC2210NR098765",
+      "proprietario": "João Pedro Sampaio",
+      "condutor": "João Pedro Sampaio",
+      "enderecocondutor": "Rua 24 de Janeiro, 210",
+      "registro": "05912837465",
+      "categoria": "AB",
+      "datavalidade": "10/04/2028"
+    }
+  ],
+  "danos": [
+    {
+      "ordDanos": 1,
+      "codVeiculo": 1,
+      "descDanos": "Amolgamento e ruptura do para-choque dianteiro direito, com fratura do conjunto óptico direito."
+    },
+    {
+      "ordDanos": 2,
+      "codVeiculo": 2,
+      "descDanos": "Empenamento da bengala dianteira, ruptura do paralama e avaria no guidão."
+    }
+  ],
+  "galeriaPastas": [
+    {
+      "id": 1,
+      "demanda": "00010248-51",
+      "nome": "Visão Geral do Local",
+      "ordem": 1
+    },
+    {
+      "id": 2,
+      "demanda": "00010248-51",
+      "nome": "Veículos e Avarias",
+      "ordem": 2
+    },
+    {
+      "id": 3,
+      "demanda": "00010248-51",
+      "nome": "Vestígios na Pista",
+      "ordem": 3
+    },
+    {
+      "id": 4,
+      "demanda": "00010248-99",
+      "nome": "Objetos Lacrados",
+      "ordem": 1
+    }
+  ],
+  "galeriaFotos": []
+}
